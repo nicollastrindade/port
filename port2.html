@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Desenvolvimento de Banco de Dados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/responsividade.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Portfólio - Desenvolvimento de Banco de Dados</h1>
+            <div class="subtitle">Aula prática de Programação e Desenvolvimento de Banco de Dados com criação do sistema "Loja" utilizando MySQL</div>
+            
+            <div class="info-bar">
+                <div class="info-item">
+                    <i class="fas fa-database"></i>
+                    <span>Banco de Dados: Loja</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-code"></i>
+                    <span>Linguagem: SQL</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Ferramentas: MySQL Workbench</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Atividade Prática</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="introduction">
+            <h2>Introdução</h2>
+            <div class="objective-card">
+                <h3>Objetivos da Aula Prática</h3>
+                <p>Esta atividade prática tem como objetivo principal desenvolver habilidades na criação e manipulação de bancos de dados relacionais utilizando a linguagem SQL. Através da implementação de um sistema de loja, serão exercitados os seguintes conceitos:</p>
+                <ul>
+                    <li>Criação de um banco de dados completo utilizando comandos DDL (Data Definition Language)</li>
+                    <li>Manipulação de dados através de comandos DML (Data Manipulation Language)</li>
+                    <li>Consulta de dados com comandos DQL (Data Query Language)</li>
+                    <li>Criação de visões (Views) para simplificar consultas complexas</li>
+                    <li>Implementação de regras de negócio através de restrições e tipos de dados específicos</li>
+                </ul>
+            </div>
+            
+            <div class="objective-card">
+                <h3>Infraestrutura Utilizada</h3>
+                <p>Para a realização desta atividade prática, foram utilizadas as seguintes ferramentas:</p>
+                <ul>
+                    <li><strong>MySQL Community Server:</strong> Sistema de gerenciamento de banco de dados relacional gratuito e de código aberto</li>
+                    <li><strong>MySQL Workbench:</strong> Ambiente integrado de desenvolvimento para MySQL que inclui ferramentas visuais para design, desenvolvimento e administração de bancos de dados</li>
+                    <li><strong>Computador pessoal:</strong> Configurado com os softwares necessários para execução das atividades</li>
+                </ul>
+                <p><strong>Tipo de Licença:</strong> Freeware (Software gratuito para uso)</p>
+            </div>
+        </section>
+        
+        <section id="procedures">
+            <h2>Procedimentos Práticos</h2>
+            <p>A atividade prática foi dividida em três etapas principais, cada uma focada em um aspecto específico do desenvolvimento do banco de dados "Loja".</p>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Etapa 1: Criação da Estrutura do Banco</h3>
+                    <p>Criação do banco de dados "Loja" e suas tabelas utilizando comandos DDL (Data Definition Language) com base no Diagrama Entidade-Relacionamento (DER) fornecido.</p>
+                    
+                    <div class="requirements">
+                        <h4>Regras de Implementação:</h4>
+                        <ul>
+                            <li>Todas as chaves primárias devem ser configuradas como autoincremento</li>
+                            <li>Respeitar os relacionamentos definidos no DER</li>
+                            <li>Implementar os tipos de dados, precisões e restrições NOT NULL conforme especificado</li>
+                            <li>O campo "Situação" da tabela "ContaReceber" deve ser do tipo ENUM com valores: 1 (Conta registrada), 2 (Conta cancelada), 3 (Conta paga)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Etapa 2: Inserção de Dados</h3>
+                    <p>Criação do script "inserir.sql" contendo comandos DML (Data Manipulation Language) para popular todas as tabelas do banco de dados com dados de exemplo.</p>
+                    
+                    <div class="requirements">
+                        <h4>Objetivo:</h4>
+                        <p>Inserir dados consistentes e realistas em todas as tabelas criadas na Etapa 1, garantindo a integridade referencial e demonstrando o funcionamento do sistema.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Etapa 3: Consulta e Relatório</h3>
+                    <p>Desenvolvimento do script "consulta.sql" contendo uma VIEW que retorna todas as contas não pagas (Situação = 1) com informações detalhadas.</p>
+                    
+                    <div class="requirements">
+                        <h4>Campos Requeridos na VIEW:</h4>
+                        <ul>
+                            <li>ID da conta a receber</li>
+                            <li>Nome e CPF do cliente associado</li>
+                            <li>Data de vencimento da conta</li>
+                            <li>Valor da conta</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="implementation">
+            <h2>Implementação Técnica</h2>
+            
+            <div class="der-container">
+                <h3>Diagrama Entidade-Relacionamento (DER)</h3>
+                <p>Modelo conceitual do banco de dados "Loja" que serviu de base para a implementação:</p>
+                
+                <div class="der-image-container" id="derImageContainer">
+                    <img 
+                        src="./images/Captura de tela 2025-12-03 142620.png" 
+                        onerror="handleImageError(this)"
+                        alt="Diagrama Entidade-Relacionamento do Sistema Loja" 
+                        class="der-diagram"
+                        id="derDiagram"
+                    >
+                    <div class="der-caption">
+                        <i class="fas fa-project-diagram"></i>
+                        <span id="derCaptionText">Diagrama completo do banco de dados "Loja" com todas as entidades e relacionamentos</span>
+                    </div>
+                </div>
+                
+                <div class="image-fallback" id="imageFallback" style="display: none; margin-top: 20px; text-align: center;">
+                    <p style="color: var(--darker-text); margin-bottom: 15px;">A imagem do diagrama não pôde ser carregada.</p>
+                    <button onclick="loadDERImage()" class="reload-btn">
+                        <i class="fas fa-redo"></i> Tentar novamente
+                    </button>
+                </div>
+            </div>
+            
+            <h3>Criação do Banco de Dados e Tabelas</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>criar_banco.sql</span>
+                    <span>DDL - Data Definition Language</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">1</div>
+                    <div class="code-content"><span class="sql-comment">-- Criação do banco de dados Loja</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">2</div>
+                    <div class="code-content"><span class="sql-keyword">CREATE DATABASE</span> <span class="sql-table">Loja</span>;</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">3</div>
+                    <div class="code-content"><span class="sql-keyword">USE</span> <span class="sql-table">Loja</span>;</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">4</div>
+                    <div class="code-content"></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">5</div>
+                    <div class="code-content"><span class="sql-comment">-- Criação da tabela Cliente</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">6</div>
+                    <div class="code-content"><span class="sql-keyword">CREATE TABLE</span> <span class="sql-table">Cliente</span> (</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">7</div>
+                    <div class="code-content">    <span class="sql-table">idCliente</span> <span class="sql-keyword">INT</span> <span class="sql-keyword">PRIMARY KEY AUTO_INCREMENT</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">8</div>
+                    <div class="code-content">    <span class="sql-table">nome</span> <span class="sql-keyword">VARCHAR</span>(100) <span class="sql-keyword">NOT NULL</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">9</div>
+                    <div class="code-content">    <span class="sql-table">cpf</span> <span class="sql-keyword">VARCHAR</span>(14) <span class="sql-keyword">UNIQUE NOT NULL</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">10</div>
+                    <div class="code-content">    <span class="sql-table">telefone</span> <span class="sql-keyword">VARCHAR</span>(15),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">11</div>
+                    <div class="code-content">    <span class="sql-table">email</span> <span class="sql-keyword">VARCHAR</span>(100)</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">12</div>
+                    <div class="code-content">);</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">13</div>
+                    <div class="code-content"></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">14</div>
+                    <div class="code-content"><span class="sql-comment">-- Criação da tabela ContaReceber</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">15</div>
+                    <div class="code-content"><span class="sql-keyword">CREATE TABLE</span> <span class="sql-table">ContaReceber</span> (</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">16</div>
+                    <div class="code-content">    <span class="sql-table">idContaReceber</span> <span class="sql-keyword">INT</span> <span class="sql-keyword">PRIMARY KEY AUTO_INCREMENT</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">17</div>
+                    <div class="code-content">    <span class="sql-table">idCliente</span> <span class="sql-keyword">INT</span> <span class="sql-keyword">NOT NULL</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">18</div>
+                    <div class="code-content">    <span class="sql-table">dataVencimento</span> <span class="sql-keyword">DATE</span> <span class="sql-keyword">NOT NULL</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">19</div>
+                    <div class="code-content">    <span class="sql-table">valor</span> <span class="sql-keyword">DECIMAL</span>(10, 2) <span class="sql-keyword">NOT NULL</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">20</div>
+                    <div class="code-content">    <span class="sql-table">situacao</span> <span class="sql-keyword">ENUM</span>(<span class="sql-string">'1'</span>, <span class="sql-string">'2'</span>, <span class="sql-string">'3'</span>) <span class="sql-keyword">DEFAULT</span> <span class="sql-string">'1'</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">21</div>
+                    <div class="code-content">    <span class="sql-keyword">FOREIGN KEY</span> (<span class="sql-table">idCliente</span>) <span class="sql-keyword">REFERENCES</span> <span class="sql-table">Cliente</span>(<span class="sql-table">idCliente</span>)</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">22</div>
+                    <div class="code-content">);</div>
+                </div>
+            </div>
+            
+            <h3>Script de Inserção de Dados</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>inserir.sql</span>
+                    <span>DML - Data Manipulation Language</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">1</div>
+                    <div class="code-content"><span class="sql-comment">-- Inserção de dados na tabela Cliente</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">2</div>
+                    <div class="code-content"><span class="sql-keyword">INSERT INTO</span> <span class="sql-table">Cliente</span> (<span class="sql-table">nome</span>, <span class="sql-table">cpf</span>, <span class="sql-table">telefone</span>, <span class="sql-table">email</span>) <span class="sql-keyword">VALUES</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">3</div>
+                    <div class="code-content">(<span class="sql-string">'João Silva'</span>, <span class="sql-string">'123.456.789-00'</span>, <span class="sql-string">'(11) 9999-8888'</span>, <span class="sql-string">'joao@email.com'</span>),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">4</div>
+                    <div class="code-content">(<span class="sql-string">'Maria Santos'</span>, <span class="sql-string">'987.654.321-00'</span>, <span class="sql-string">'(11) 9777-6666'</span>, <span class="sql-string">'maria@email.com'</span>),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">5</div>
+                    <div class="code-content">(<span class="sql-string">'Pedro Oliveira'</span>, <span class="sql-string">'456.789.123-00'</span>, <span class="sql-string">'(11) 9555-4444'</span>, <span class="sql-string">'pedro@email.com'</span>);</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">6</div>
+                    <div class="code-content"></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">7</div>
+                    <div class="code-content"><span class="sql-comment">-- Inserção de dados na tabela ContaReceber</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">8</div>
+                    <div class="code-content"><span class="sql-keyword">INSERT INTO</span> <span class="sql-table">ContaReceber</span> (<span class="sql-table">idCliente</span>, <span class="sql-table">dataVencimento</span>, <span class="sql-table">valor</span>, <span class="sql-table">situacao</span>) <span class="sql-keyword">VALUES</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">9</div>
+                    <div class="code-content">(1, <span class="sql-string">'2023-10-15'</span>, 150.75, <span class="sql-string">'1'</span>),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">10</div>
+                    <div class="code-content">(1, <span class="sql-string">'2023-09-30'</span>, 89.90, <span class="sql-string">'3'</span>),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">11</div>
+                    <div class="code-content">(2, <span class="sql-string">'2023-11-10'</span>, 250.00, <span class="sql-string">'1'</span>),</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">12</div>
+                    <div class="code-content">(3, <span class="sql-string">'2023-10-05'</span>, 120.50, <span class="sql-string">'2'</span>);</div>
+                </div>
+            </div>
+            
+            <h3>Consulta com VIEW</h3>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>consulta.sql</span>
+                    <span>DQL - Data Query Language com VIEW</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">1</div>
+                    <div class="code-content"><span class="sql-comment">-- Criação da VIEW para contas não pagas (Situação = 1)</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">2</div>
+                    <div class="code-content"><span class="sql-keyword">CREATE VIEW</span> <span class="sql-table">vw_contas_nao_pagas</span> <span class="sql-keyword">AS</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">3</div>
+                    <div class="code-content"><span class="sql-keyword">SELECT</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">4</div>
+                    <div class="code-content">    cr.<span class="sql-table">idContaReceber</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">5</div>
+                    <div class="code-content">    c.<span class="sql-table">nome</span> <span class="sql-keyword">AS</span> cliente_nome,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">6</div>
+                    <div class="code-content">    c.<span class="sql-table">cpf</span> <span class="sql-keyword">AS</span> cliente_cpf,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">7</div>
+                    <div class="code-content">    cr.<span class="sql-table">dataVencimento</span>,</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">8</div>
+                    <div class="code-content">    cr.<span class="sql-table">valor</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">9</div>
+                    <div class="code-content"><span class="sql-keyword">FROM</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">10</div>
+                    <div class="code-content">    <span class="sql-table">ContaReceber</span> cr</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">11</div>
+                    <div class="code-content">    <span class="sql-keyword">INNER JOIN</span> <span class="sql-table">Cliente</span> c <span class="sql-keyword">ON</span> cr.<span class="sql-table">idCliente</span> = c.<span class="sql-table">idCliente</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">12</div>
+                    <div class="code-content"><span class="sql-keyword">WHERE</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">13</div>
+                    <div class="code-content">    cr.<span class="sql-table">situacao</span> = <span class="sql-string">'1'</span>;</div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">14</div>
+                    <div class="code-content"></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">15</div>
+                    <div class="code-content"><span class="sql-comment">-- Consulta utilizando a VIEW criada</span></div>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">16</div>
+                    <div class="code-content"><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> <span class="sql-table">vw_contas_nao_pagas</span>;</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="checklist">
+            <h2>Checklist de Conclusão</h2>
+            <div class="checklist">
+                <h4>Itens obrigatórios para conclusão da atividade:</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Instalar o sistema MySQL Community Server e MySQL Workbench</li>
+                    <li><i class="fas fa-check-circle"></i> Elaborar o modelo físico do banco de dados proposto pelo DER no MySQL Workbench</li>
+                    <li><i class="fas fa-check-circle"></i> Criar o script "inserir.sql" para inserir dados em todas as tabelas criadas</li>
+                    <li><i class="fas fa-check-circle"></i> Elaborar o script "consulta.sql" contendo uma VIEW para contas não pagas</li>
+                    <li><i class="fas fa-check-circle"></i> Testar todos os scripts e verificar seu funcionamento correto</li>
+                    <li><i class="fas fa-check-circle"></i> Documentar o processo em um relatório técnico</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="results">
+            <h2>Resultados e Conclusões</h2>
+            
+            <div class="results-container">
+                <div class="result-card">
+                    <h4><i class="fas fa-chart-line"></i> Resultados Obtidos</h4>
+                    <p>Através desta atividade prática, foi possível implementar com sucesso um banco de dados relacional completo para um sistema de loja, incluindo:</p>
+                    <ul>
+                        <li>Criação da estrutura do banco com todas as tabelas necessárias</li>
+                        <li>Implementação de relacionamentos e restrições de integridade</li>
+                        <li>Inserção de dados de exemplo para testes</li>
+                        <li>Criação de uma VIEW para facilitar consultas frequentes</li>
+                        <li>Validação do funcionamento do sistema através de consultas SQL</li>
+                    </ul>
+                </div>
+                
+                <div class="result-card">
+                    <h4><i class="fas fa-lightbulb"></i> Aprendizados</h4>
+                    <p>Esta atividade permitiu consolidar conhecimentos importantes sobre:</p>
+                    <ul>
+                        <li>Diferença entre comandos DDL, DML e DQL</li>
+                        <li>Importância das restrições de integridade em bancos de dados</li>
+                        <li>Uso de VIEWs para simplificar consultas complexas</li>
+                        <li>Configuração de tipos de dados específicos como ENUM</li>
+                        <li>Utilização do MySQL Workbench como ferramenta de desenvolvimento</li>
+                    </ul>
+                </div>
+                
+                <div class="result-card">
+                    <h4><i class="fas fa-file-alt"></i> Relatório Final</h4>
+                    <p>O relatório final da atividade incluiu:</p>
+                    <ul>
+                        <li>Introdução contextualizando a importância dos bancos de dados</li>
+                        <li>Descrição detalhada dos métodos utilizados</li>
+                        <li>Apresentação de todos os scripts SQL desenvolvidos</li>
+                        <li>Resultados das consultas executadas</li>
+                        <li>Conclusão sobre os aprendizados e aplicações práticas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Portfólio de Desenvolvimento de Banco de Dados - Atividade Prática</p>
+            <p>Programação e Desenvolvimento de Banco de Dados</p>
+            
+            <div class="tech-icons">
+                <i class="fas fa-database mysql-icon" title="MySQL"></i>
+                <i class="fas fa-server" title="MySQL Server"></i>
+                <i class="fas fa-project-diagram" title="Modelagem de Dados"></i>
+                <i class="fas fa-code" title="SQL"></i>
+                <i class="fas fa-chart-bar" title="Relatórios"></i>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem;">© 2025 - Desenvolvido para fins educacionais</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const sections = document.querySelectorAll('section');
+    
+            sections.forEach(section => {
+
+                if (section.id !== 'implementation') {
+                    section.classList.add('section-hidden');
+                    
+                    const elementsInSection = section.querySelectorAll('.step-card, .result-card, .objective-card, .code-container, .checklist, h2:not(:first-child), h3');
+                    elementsInSection.forEach(el => {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(20px)';
+                        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    });
+                }
+            });
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+ 
+                        setTimeout(() => {
+                            entry.target.classList.add('section-visible');
+                            entry.target.classList.remove('section-hidden');
+                        }, 100);
+                     
+                        const elements = entry.target.querySelectorAll('.step-card, .result-card, .objective-card, .code-container, .checklist, h2:not(:first-child), h3');
+                        
+                        elements.forEach((el, index) => {
+                            setTimeout(() => {
+                                el.style.opacity = '1';
+                                el.style.transform = 'translateY(0)';
+                            }, 150 + (index * 100));
+                        });
+                        
+                        const mainH2 = entry.target.querySelector('h2:first-child');
+                        if (mainH2) {
+                            setTimeout(() => {
+                                mainH2.style.opacity = '1';
+                                mainH2.style.transform = 'translateY(0)';
+                            }, 50);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+            
+            sections.forEach(section => {
+                if (section.id !== 'implementation') {
+                    sectionObserver.observe(section);
+                }
+            });
+            
+            const codeLines = document.querySelectorAll('.code-line');
+            
+            codeLines.forEach(line => {
+                line.style.opacity = '0';
+                line.style.transform = 'translateY(10px)';
+                line.style.transition = 'none'; 
+            });
+            
+            const codeContainers = document.querySelectorAll('.code-container');
+            
+            const codeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const lines = entry.target.querySelectorAll('.code-line');
+                        lines.forEach((line, index) => {
+                            setTimeout(() => {
+                                line.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                                line.style.opacity = '1';
+                                line.style.transform = 'translateY(0)';
+                            }, 50 * index);
+                        });
+                        codeObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            codeContainers.forEach(container => {
+                codeObserver.observe(container);
+            });
+            
+            const derSection = document.getElementById('implementation');
+            if (derSection) {
+
+                derSection.classList.remove('section-hidden');
+                derSection.classList.add('section-visible');
+                
+                const derElements = derSection.querySelectorAll('.der-container, .code-container, h2, h3');
+                derElements.forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                    el.style.transition = 'none';
+                });
+                
+                const derContainer = derSection.querySelector('.der-container');
+                if (derContainer) {
+                    derContainer.style.opacity = '1';
+                    derContainer.style.transform = 'translateY(0)';
+                    derContainer.style.transition = 'none';
+                }
+            }
+            
+            const cards = document.querySelectorAll('.step-card, .result-card, .objective-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.4), var(--glow)';
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'var(--shadow)';
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            codeContainers.forEach(container => {
+                container.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = 'inset 0 0 15px rgba(0,0,0,0.7), 0 10px 25px rgba(0,0,0,0.4)';
+                    this.style.borderColor = 'var(--primary)';
+                });
+                
+                container.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'inset 0 0 10px rgba(0,0,0,0.5), 0 5px 20px rgba(0,0,0,0.3)';
+                    this.style.borderColor = '#444';
+                });
+            });
+            
+            const techIcons = document.querySelectorAll('.tech-icons i');
+            techIcons.forEach((icon, index) => {
+                icon.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            const stepNumbers = document.querySelectorAll('.step-number');
+            stepNumbers.forEach(number => {
+                number.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                    this.style.boxShadow = '0 0 20px rgba(255, 107, 53, 0.5)';
+                });
+                
+                number.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0)';
+                    this.style.boxShadow = '0 4px 10px rgba(255, 107, 53, 0.3)';
+                });
+            });
+            
+            setTimeout(() => {
+                const header = document.querySelector('header');
+                if (header) {
+                    header.style.opacity = '1';
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                const infoBar = document.querySelector('.info-bar');
+                if (infoBar) {
+                    setTimeout(() => {
+                        infoBar.style.opacity = '1';
+                        infoBar.style.transform = 'translateY(0)';
+                    }, 300);
+                }
+            }, 100);
+            
+            const header = document.querySelector('header');
+            if (header) {
+                header.style.opacity = '0';
+                header.style.transform = 'translateY(-20px)';
+                header.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            }
+            
+            const infoBar = document.querySelector('.info-bar');
+            if (infoBar) {
+                infoBar.style.opacity = '0';
+                infoBar.style.transform = 'translateY(20px)';
+                infoBar.style.transition = 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s';
+            }
+            
+            const footer = document.querySelector('footer');
+            const footerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        
+                        const footerIcons = entry.target.querySelectorAll('.tech-icons i');
+                        footerIcons.forEach((icon, index) => {
+                            setTimeout(() => {
+                                icon.style.opacity = '1';
+                                icon.style.transform = 'translateY(0)';
+                            }, 100 * index);
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.3
+            });
+            
+            if (footer) {
+                footer.style.opacity = '0';
+                footer.style.transform = 'translateY(20px)';
+                footer.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                footerObserver.observe(footer);
+            }
+            
+            const footerIcons = document.querySelectorAll('.tech-icons i');
+            footerIcons.forEach(icon => {
+                icon.style.opacity = '0';
+                icon.style.transform = 'translateY(10px)';
+                icon.style.transition = 'opacity 0.5s ease, transform 0.5s ease, color 0.3s ease';
+            });
+            
+            const derImageContainer = document.querySelector('.der-image-container');
+            if (derImageContainer) {
+
+                derImageContainer.style.opacity = '1';
+                derImageContainer.style.transform = 'translateY(0)';
+                derImageContainer.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease';
+            }
+            
+            const derTitles = document.querySelectorAll('#implementation h2, #implementation h3');
+            derTitles.forEach(title => {
+                title.style.opacity = '1';
+                title.style.transform = 'translateY(0)';
+                title.style.transition = 'none';
+            });
+            
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
